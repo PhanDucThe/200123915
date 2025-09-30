@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+@model LTWeb05_Bai03.ViewModel.Loais
+
+<style>
+    main {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f8f9fa;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #007bff;
+        color: #fff;
+    }
+
+        thead td {
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+        }
+
+    tbody td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f2f6fc;
+    }
+
+    tbody tr:hover {
+        background: #e9f2ff;
+        cursor: pointer;
+    }
+
+</style>
+
+<main>
+    <h1>Danh Sách Các Loại Sản Phẩm</h1>
+    <table>
+        <thead>
+            <tr>
+                <td>Mã Loại</td>
+                <td>Tên Loại</td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in Model.LoaiSanPham)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</main>

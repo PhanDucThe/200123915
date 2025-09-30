@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+@model LTWeb05_Bai03.ViewModel.DanhSanhSanPham
+
+<style>
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #28a745; /* màu xanh lá */
+        color: #fff;
+    }
+
+        thead td {
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    tbody td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    tbody tr:hover {
+        background: #e9f9f1;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+</style>
+
+<h2>Danh Sách Sản Phẩm</h2>
+<table>
+    <thead>
+        <tr>
+            <td>Mã sản phẩm</td>
+            <td>Tên sản phẩm</td>
+            <td>Đường dẫn</td>
+            <td>Giá</td>
+            <td>Mô tả</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model.sanPhams)
+        {
+            <tr>
+                <td>@item.MaSanPham</td>
+                <td>@item.TenSanPham</td>
+                <td>@item.DuongDan</td>
+                <td>@item.Gia</td>
+                <td>@item.MoTa</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

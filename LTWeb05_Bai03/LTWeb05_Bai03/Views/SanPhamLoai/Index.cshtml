@@ -1,0 +1,131 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+@model LTWeb05_Bai03.ViewModel.SanPham_Loai
+
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-family: Arial, sans-serif;
+        color: #333;
+    }
+
+    /* Bố cục chia 2 cột */
+    .container {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    /* Menu loại sản phẩm bên trái */
+    .loai {
+        width: 200px;
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+    }
+
+        .loai div {
+            margin-bottom: 10px;
+        }
+
+        .loai a {
+            display: block;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 6px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+            .loai a:hover {
+                background: #ff6600; /* màu cam */
+                color: #fff;
+            }
+
+    /* Bảng sản phẩm bên phải */
+    .sanpham {
+        flex: 1;
+    }
+
+        .sanpham table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sanpham thead {
+            background: #007bff;
+            color: #fff;
+        }
+
+            .sanpham thead td {
+                padding: 12px;
+                font-weight: bold;
+                text-align: center;
+            }
+
+        .sanpham tbody td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .sanpham tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .sanpham tbody tr:hover {
+            background: #eef6ff;
+            cursor: pointer;
+        }
+
+</style>
+
+<h2>Sản phẩm loại</h2>
+<div class="container">
+    <div class="loai">
+        @foreach (var item in Model.loais)
+        {
+            <div>
+                @Html.ActionLink(item.Name, "findSanPhamByLoai", new {id = item.Id})
+            </div>
+        }
+    </div>
+    <div class="sanpham">
+        <table>
+            <thead>
+                <tr>
+                    <td>Mã sản phẩm</td>
+                    <td>Tên sản phẩm</td>
+                    <td>Đường dẫn</td>
+                    <td>Giá</td>
+                    <td>Mô tả</td>
+                    <td>Mã loại</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.sanPhams)
+                {
+                    <tr>
+                        <td>@item.MaSanPham</td>
+                        <td>@item.TenSanPham</td>
+                        <td>@item.DuongDan</td>
+                        <td>@item.Gia</td>
+                        <td>@item.MoTa</td>
+                        <td>@item.MaLoai</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+

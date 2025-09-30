@@ -1,0 +1,74 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+@model LTWeb05_Bai02.ModelView.Deparments
+
+<style>
+    .department-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+        .department-table th,
+        .department-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .department-table th {
+            background-color: #4CAF50;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .department-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .department-table tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+
+        .department-table a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+            .department-table a:hover {
+                text-decoration: underline;
+            }
+
+</style>
+
+<main>
+    <h2>Danh sánh các phòng ban</h2>
+    <table class="department-table">
+        <thead>
+            <tr>
+                <th>Mã Phòng</th>
+                <th>Tên Phòng</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.deparments)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.name</td>
+                    <td>
+                        @Html.ActionLink("Xem chi tiết", "DeparmentDetail", new { id = item.Id }) |
+                        @Html.ActionLink("Xem nhân viên", "DeparmentEmployees", new { id = item.Id })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</main>

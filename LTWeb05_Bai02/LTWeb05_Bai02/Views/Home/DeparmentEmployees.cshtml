@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewBag.Title = "DeparmentEmployees";
+}
+@model LTWeb05_Bai02.ModelView.Employees
+
+<h2>DANH SÁNH NHÂN VIÊN THEO PHÒNG BAN</h2>
+<style>
+    .employee-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+        .employee-table th,
+        .employee-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .employee-table th {
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .employee-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .employee-table tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+
+</style>
+
+<table class="employee-table">
+    <thead>
+        <tr>
+            <th>Mã nhân viên</th>
+            <th>Họ tên</th>
+            <th>Giới tính</th>
+            <th>Thành phố</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.employees)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Gender</td>
+                <td>@item.City</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
